@@ -94,7 +94,7 @@ try:
                         cv2.line(frame,(x1, y1),(x2, y2),color,3)
 
                         L = hypot(x2 - x1, y2 - y1)
-                        bright = int(np.interp(L,[15, 220],[0, 100]))
+                        bright = int(np.interp(L,[10, 210],[0, 100]))
                         b = max(0, min(bright, 100))
                         sbc.set_brightness(b)
                         cv2.putText(frame,str(b),(20, 50),cv2.FONT_HERSHEY_COMPLEX,0.9,color,2)
@@ -107,10 +107,9 @@ try:
                         cv2.line(frame,(x1, y1),(x2, y2),color,3)
 
                         length = int(hypot(x2 - x1, y2 - y1))
-                        vol = np.interp(length,[15, 220],[volMin, volMax])
+                        vol = np.interp(length,[10, 210],[volMin, volMax])
                         volume.SetMasterVolumeLevel(vol,None)
-                        v = int(length / 2.5) - 10
-                        v = max(0, min(v, 100))
+                        v = int(np.interp(vol, [volMin, volMax], [0, 100]))
                         cv2.putText(frame,str(v),(460, 50),cv2.FONT_HERSHEY_COMPLEX,0.9,color,2)
             #Display
             cv2.imshow("Image", frame)
