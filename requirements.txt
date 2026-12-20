@@ -1,5 +1,5 @@
 comtypes==1.4.16
-mediapipe==0.10.13
+mediapipe==1.5.0
 numpy==2.5.1
 opencv-contrib-python==5.0.0.93
 protobuf==4.25.9
